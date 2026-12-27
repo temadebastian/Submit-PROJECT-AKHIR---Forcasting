@@ -1,0 +1,66 @@
+LAPORAN KESIMPULAN - PRAKTIKUM 8 DATA MINING KOMPREHENSIF
+==================================================================
+
+1. DATA BERSIH
+   Jumlah baris : 50000
+   Jumlah kolom : 19
+   Missing = 0 dan duplikat = 0 (lihat hasil/T06_data_bersih.csv).
+
+2. K-MEANS
+   Jumlah klaster terpilih : k = 2 (silhouette 0.115)
+   Alasan                  : silhouette di k siku (5) hanya 0.070, jauh di bawah silhouette terbaik 0.115 pada k=2.
+   Klaster 1 ber-IPK tertinggi (3.31, lama studi 4.14 th); klaster 0 terendah (2.60, 5.05 th).
+
+3. APRIORI vs FP-GROWTH (min_support=0.10, lift>=1.0, confidence>=0.55)
+   Apriori   : 640 itemset, 578 aturan
+   FP-Growth : 640 itemset, 578 aturan
+   Sama? itemset=True, aturan=True. Hasil Apriori dan FP-Growth SAMA (itemset dan aturan identik); FP-Growth hanya berbeda pada kecepatan (1.78 dtk vs 0.35 dtk).
+
+4. TIGA ATURAN ASOSIASI TERKUAT (berdasarkan lift)
+   1. ipk=Rendah & status=Terlambat & stress=Tinggi  ->  sosmed=Tinggi & studi=Tinggi  (lift=3.618, confidence=0.730, support=0.105)
+   2. ipk=Rendah & stress=Tinggi  ->  sosmed=Tinggi & studi=Tinggi  (lift=3.587, confidence=0.723, support=0.105)
+   3. ipk=Tinggi & status=TepatWaktu & stress=Rendah  ->  sosmed=Rendah & studi=Rendah  (lift=3.287, confidence=0.691, support=0.140)
+
+5. AKURASI MODEL PREDIKSI (data uji 30%)
+   ipk               : MAE=0.2268, RMSE=0.2981, R2=0.8097
+   lama_studi_tahun  : MAE=0.3187, RMSE=0.4247, R2=0.7835
+
+6. FITUR PALING BERPENGARUH
+   Target ipk:
+     - jam_sosmed_per_hari: importance 0.456, hubungan negatif (Spearman -0.64)
+     - jam_belajar_per_hari: importance 0.198, hubungan positif (Spearman +0.41)
+     - ipk_smt_lalu: importance 0.095, hubungan positif (Spearman +0.27)
+   Target lama_studi_tahun:
+     - jam_sosmed_per_hari: importance 0.426, hubungan positif (Spearman +0.61)
+     - jam_belajar_per_hari: importance 0.262, hubungan negatif (Spearman -0.47)
+     - pct_kehadiran: importance 0.128, hubungan negatif (Spearman -0.30)
+   Catatan: 'importance' menunjukkan besar kontribusi fitur dalam prediksi, sedangkan tanda korelasi menunjukkan arah hubungannya.
+
+7. KESIMPULAN PERILAKU
+   IPK tinggi cenderung terkait dengan: jam_belajar_per_hari (makin tinggi), jam_sosmed_per_hari (makin rendah), jam_tidur_mlm (makin tinggi), pct_kehadiran (makin tinggi), jml_tugas_smt (makin tinggi), akses_lms_minggu (makin tinggi), stress_level (makin rendah).
+   Lulus lebih cepat cenderung terkait dengan: jam_belajar_per_hari (makin tinggi), jam_sosmed_per_hari (makin rendah), jam_tidur_mlm (makin tinggi), pct_kehadiran (makin tinggi), stress_level (makin rendah).
+   Hubungan ini bersifat korelasi (bukan bukti sebab-akibat) dan berasal dari data simulasi.
+   Rekomendasi: perkuat kehadiran dan jam belajar, batasi sosmed berlebih, jaga tidur cukup dan stres terkendali; pantau mahasiswa pada klaster ber-IPK rendah lebih awal.
+
+8. FORECASTING MAHASISWA (file forecasting_mahasiswa.csv)
+   Model Random Forest dilatih dari data bersih praktikum 8, memakai fitur yang setara di kedua file:
+     - jam_belajar_per_hari <- studi_jam_per_minggu / 7 (jam per minggu -> per hari)
+     - jam_sosmed_per_hari <- jam_sosmed_per_hari
+     - jam_tidur_mlm <- jam_tidur_per_malam
+     - pct_kehadiran <- tingkat_kehadiran_persen
+   Kualitas ipk                 : MAE=0.300, RMSE=0.383, R2=0.686
+   Kualitas lama_studi_semester : MAE=0.678, RMSE=0.916, R2=0.748
+   Kualitas lulus_tepat_waktu   : akurasi=0.870, F1=0.852
+   Hasil forecasting per mahasiswa:
+     2501000000: IPK 1.92 | lama studi 12.0 semester | lulus tepat waktu: Tidak (peluang 0.00)
+     2501000002: IPK 3.28 | lama studi 8.2 semester | lulus tepat waktu: Ya (peluang 0.73)
+     2501000003: IPK 2.82 | lama studi 10.5 semester | lulus tepat waktu: Tidak (peluang 0.05)
+     2501000004: IPK 1.20 | lama studi 11.9 semester | lulus tepat waktu: Tidak (peluang 0.00)
+     2501000005: IPK 1.41 | lama studi 11.9 semester | lulus tepat waktu: Tidak (peluang 0.00)
+   Catatan: file forecasting tidak memuat variabel stres, IPK semester lalu, dll. milik data latih, sehingga hanya 4 fitur perilaku yang setara yang dipakai; akurasi sedikit di bawah model Tahap 4. Nilai kuis/UTS/UAS pada file forecasting tidak dipakai karena data latih tidak memuatnya.
+   Ada nilai di luar rentang data latih {'jam_belajar_per_hari': 1}; prediksi untuk kasus ini kurang andal.
+
+BONUS - PREDIKSI SKENARIO
+   Disiplin        : IPK 3.93, lama studi 3.54 tahun
+   Candu sosmed    : IPK 1.14, lama studi 5.96 tahun
+   Umum/rata-rata  : IPK 2.91, lama studi 4.57 tahun

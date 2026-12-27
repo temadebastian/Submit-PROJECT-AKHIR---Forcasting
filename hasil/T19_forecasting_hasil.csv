@@ -1,0 +1,6 @@
+﻿nim,gender,prodi,semester,jam_belajar_per_hari,jam_sosmed_per_hari,jam_tidur_mlm,pct_kehadiran,ipk,lama_studi_semester,lulus_tepat_waktu,peluang_tepat_waktu
+2501000000,L,S1 Sistem Informasi,4,1.59,5.4,6.2,72.2,1.92,12.0,Tidak,0.0
+2501000002,P,S1 Sistem Informasi,8,1.61,1.8,6.7,97.8,3.28,8.2,Ya,0.726
+2501000003,P,S1 Informatika,4,1.5,3.5,8.0,84.3,2.82,10.5,Tidak,0.052
+2501000004,P,S1 Sistem Informasi,2,0.57,8.0,6.3,64.2,1.2,11.9,Tidak,0.0
+2501000005,P,S1 Teknik Elektro,8,0.0,6.0,5.1,55.5,1.41,11.9,Tidak,0.0

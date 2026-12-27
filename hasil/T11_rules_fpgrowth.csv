@@ -1,0 +1,31 @@
+﻿antecedents,consequents,support,confidence,lift
+ipk=Rendah & status=Terlambat & stress=Tinggi,sosmed=Tinggi & studi=Tinggi,0.1055,0.7295,3.6183
+ipk=Rendah & stress=Tinggi,sosmed=Tinggi & studi=Tinggi,0.1055,0.7231,3.5866
+ipk=Rendah & stress=Tinggi,sosmed=Tinggi & status=Terlambat & studi=Tinggi,0.1055,0.7231,3.5866
+stress=Tinggi & studi=Tinggi,ipk=Rendah & sosmed=Tinggi & status=Terlambat,0.1055,0.7287,3.5561
+status=Terlambat & stress=Tinggi & studi=Tinggi,ipk=Rendah & sosmed=Tinggi,0.1055,0.7287,3.5156
+stress=Tinggi & studi=Tinggi,ipk=Rendah & sosmed=Tinggi,0.1055,0.7287,3.5156
+sosmed=Rendah & studi=Rendah,ipk=Tinggi & status=TepatWaktu & stress=Rendah,0.1396,0.6641,3.2871
+ipk=Tinggi & status=TepatWaktu & stress=Rendah,sosmed=Rendah & studi=Rendah,0.1396,0.6908,3.2871
+stress=Rendah & studi=Rendah,ipk=Tinggi & sosmed=Rendah & status=TepatWaktu,0.1396,0.6341,3.1978
+ipk=Tinggi & sosmed=Rendah & status=TepatWaktu,stress=Rendah & studi=Rendah,0.1396,0.7038,3.1978
+sosmed=Rendah & studi=Rendah,ipk=Tinggi & stress=Rendah,0.1396,0.6641,3.1233
+ipk=Tinggi & stress=Rendah,sosmed=Rendah & studi=Rendah,0.1396,0.6563,3.1233
+sosmed=Rendah & status=TepatWaktu & studi=Rendah,ipk=Tinggi & stress=Rendah,0.1396,0.6641,3.1233
+ipk=Tinggi & stress=Rendah,sosmed=Rendah & status=TepatWaktu & studi=Rendah,0.1396,0.6563,3.1233
+ipk=Rendah & sosmed=Tinggi & studi=Tinggi,status=Terlambat & stress=Tinggi,0.1055,0.6114,3.1075
+sosmed=Rendah & status=TepatWaktu,ipk=Tinggi & stress=Rendah & studi=Rendah,0.1396,0.5518,3.1
+ipk=Tinggi & stress=Rendah & studi=Rendah,sosmed=Rendah & status=TepatWaktu,0.1396,0.784,3.1
+studi=Rendah & tidur=Tinggi,status=TepatWaktu & stress=Rendah,0.1089,0.8355,3.0955
+sosmed=Tinggi & studi=Tinggi,status=Terlambat & stress=Tinggi,0.1213,0.6017,3.0582
+status=Terlambat & stress=Tinggi,sosmed=Tinggi & studi=Tinggi,0.1213,0.6166,3.0582
+ipk=Tinggi & sosmed=Rendah,status=TepatWaktu & stress=Rendah & studi=Rendah,0.1396,0.6692,3.0408
+stress=Rendah & studi=Rendah,ipk=Tinggi & sosmed=Rendah,0.1396,0.6341,3.0408
+status=TepatWaktu & stress=Rendah & studi=Rendah,ipk=Tinggi & sosmed=Rendah,0.1396,0.6341,3.0408
+ipk=Tinggi & sosmed=Rendah,stress=Rendah & studi=Rendah,0.1396,0.6692,3.0408
+ipk=Rendah & stress=Tinggi & studi=Tinggi,sosmed=Tinggi & status=Terlambat,0.1055,0.8512,3.0284
+status=TepatWaktu & tidur=Tinggi,stress=Rendah & studi=Rendah,0.1089,0.6625,3.0104
+sosmed=Rendah & status=TepatWaktu,stress=Rendah & studi=Rendah,0.1663,0.6575,2.9876
+stress=Rendah & studi=Rendah,sosmed=Rendah & status=TepatWaktu,0.1663,0.7556,2.9876
+stress=Tinggi & studi=Tinggi,sosmed=Tinggi & status=Terlambat,0.1213,0.8383,2.9827
+ipk=Rendah & sosmed=Tinggi,status=Terlambat & stress=Tinggi,0.1211,0.5841,2.9688

@@ -1,0 +1,4 @@
+﻿target,MAE,RMSE,R2,akurasi,F1
+ipk,0.3004,0.3826,0.6864,,
+lama_studi_semester,0.6778,0.9161,0.7481,,
+lulus_tepat_waktu,,,,0.8699,0.8521
